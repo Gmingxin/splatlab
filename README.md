@@ -1,12 +1,21 @@
-# 001 · Gaussian Splatting Particle Renderer
+# splatlab — Gaussian Splatting Particle Renderer
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="Gaussian Splatting Particle Renderer" width="800">
+  <img src="docs/screenshot.png" alt="splatlab" width="800">
 </p>
 
-A zero-dependency, single-file web experiment that turns any photo into a living field of glowing particles — inspired by the visual language of Gaussian splatting.
+<p align="center">
+  <img src="https://img.shields.io/badge/zero--dependencies-single%20file-2ea44f" alt="zero dependencies">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT">
+  <img src="https://img.shields.io/github/stars/Gmingxin/splatlab?style=social" alt="stars">
+  <img src="https://img.shields.io/badge/runs-offline-orange" alt="offline">
+</p>
 
-No frameworks, no build step, no npm install. One `index.html`, open it, and your image dissolves into tens of thousands of animated particles.
+**Turn any photo into a living field of tens of thousands of glowing particles — in one HTML file, with zero dependencies.**
+
+Built by [Mingxin Guo](https://github.com/Gmingxin), an engineer shipping AI tools and design-first interfaces, and an active contributor to the Gaussian splatting ecosystem (LichtFeld-Studio, brush, GaussianSplats3D).
+
+> **Live demo:** open `index.html` locally, or enable GitHub Pages (Settings → Pages → Deploy from branch `main`) to host it at `https://gmingxin.github.io/splatlab/`.
 
 ## What it does
 
@@ -50,12 +59,22 @@ python3 -m http.server 8000
 - Each frame, the selected effect applies its motion model (drift / pulse / flow / flicker / sine wave), then particles are drawn as radial-gradient sprites; a glow pass adds additive bloom on bright particles.
 - The animation loop tracks FPS and render progress, surfaced in the stats panel and progress ring.
 
+## Why this exists
+
+Gaussian splatting is rewriting how we capture and render 3D. splatlab is my lab for exploring that visual language on the web — starting from image-derived particles today, heading toward real `.ply` splat rendering in WebGL2.
+
 ## Roadmap
 
 - [ ] WebGL2 renderer for 10× particle counts
 - [ ] Import true 3D Gaussian splat `.ply` files (render real trained splats, not just image-derived particles)
 - [x] Expose effect parameters (particle size, speed, glow intensity) in the UI
 - [ ] Export the animated result as WebM / GIF
+
+## Contributing
+
+Issues and PRs welcome — especially render-mode ideas and performance wins.
+
+If this sparked something, a ⭐ helps more people find it.
 
 ## License
 
